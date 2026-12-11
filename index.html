@@ -65,7 +65,7 @@ svg .ln{transition:opacity .8s .4s}
 <header class="top" id="top"><div class="wrap">
  <a class="tag" href="#hero"><i></i>jakedr7</a>
  <nav class="links" id="links"><a href="#hero">Work</a><a href="#study">Study</a><a href="#certs">Certificates</a><a href="#network">Demo</a><a href="#patch">Skills</a></nav>
- <div class="acts"><button class="btn" id="jump" type="button" aria-label="Jump to"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Jump to <span class="kbd">Ctrl K</span></button><button class="btn rv" id="recruit" type="button">Recruiter view</button><a class="btn hot cnt" href="#contact">Contact</a></div>
+ <div class="acts"><button class="btn" id="jump" type="button" aria-label="Jump to"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Jump to <span class="kbd">Ctrl K</span></button><a class="btn hot cnt" href="#contact">Contact</a></div>
 </div></header>
 
 <style>
@@ -116,7 +116,7 @@ svg .ln{transition:opacity .8s .4s}
   <p>Computer Science, The University of the West Indies, St. Augustine.</p>
   <div class="tele">
    <div><b>4</b><small>Internal tools shipped</small></div>
-   <div><b>A+</b><small>Web programming, UWI</small></div>
+   <div><b>33</b><small>Automated tests passing</small></div>
    <div><b>8</b><small>Verified certificates</small></div>
    <div><b>1st</b><small>Of about 50 teams, Aqua Alerts TT</small></div>
   </div>
@@ -557,7 +557,7 @@ addEventListener('scroll',()=>$('top').classList.toggle('s',scrollY>8),{passive:
 
 /* palette */
 const pal=$('pal'),pq=$('pq'),pl=$('pl');
-const ITEMS=[...U.map(u=>({t:u.t,h:'Rack unit',f:()=>open(u.id)})),{t:'Study: UWI courses',h:'Section',f:()=>$('study').scrollIntoView()},{t:'Certificates',h:'Section',f:()=>$('certs').scrollIntoView()},{t:'Segmentation demo',h:'Section',f:()=>$('network').scrollIntoView()},{t:'Skills',h:'Section',f:()=>$('patch').scrollIntoView()},{t:'Timeline',h:'Section',f:()=>$('path').scrollIntoView()},{t:'Send Jake a message',h:'Contact',f:()=>qmOpen()},{t:'Copy email address',h:'Action',f:()=>navigator.clipboard?.writeText('jakeramkelawan@gmail.com').catch(()=>{})},{t:'Recruiter view',h:'Action',f:()=>rv()},{t:'LinkedIn',h:'Link',f:()=>{location.href='https://linkedin.com/in/jakeramkelawan'}},{t:'GitHub',h:'Link',f:()=>{location.href='https://github.com/jakedr7'}}];
+const ITEMS=[...U.map(u=>({t:u.t,h:'Rack unit',f:()=>open(u.id)})),{t:'Study: UWI courses',h:'Section',f:()=>$('study').scrollIntoView()},{t:'Certificates',h:'Section',f:()=>$('certs').scrollIntoView()},{t:'Segmentation demo',h:'Section',f:()=>$('network').scrollIntoView()},{t:'Skills',h:'Section',f:()=>$('patch').scrollIntoView()},{t:'Timeline',h:'Section',f:()=>$('path').scrollIntoView()},{t:'Send Jake a message',h:'Contact',f:()=>qmOpen()},{t:'Copy email address',h:'Action',f:()=>navigator.clipboard?.writeText('jakeramkelawan@gmail.com').catch(()=>{})},{t:'LinkedIn',h:'Link',f:()=>{location.href='https://linkedin.com/in/jakeramkelawan'}},{t:'GitHub',h:'Link',f:()=>{location.href='https://github.com/jakedr7'}}];
 let pi=0,pf=ITEMS;
 const pr=()=>{pf=ITEMS.filter(x=>(x.t+' '+x.h).toLowerCase().includes(pq.value.toLowerCase()));pi=Math.min(pi,Math.max(0,pf.length-1));pl.innerHTML=pf.map((x,i)=>`<li class="${i===pi?'on':''}" data-i="${i}"><span>${x.t}</span><small>${x.h}</small></li>`).join('')||'<li><span>No matches</span></li>'};
 const popen=()=>{pal.classList.add('show');pq.value='';pi=0;pr();setTimeout(()=>pq.focus(),10)};const pclose=()=>pal.classList.remove('show');
@@ -570,7 +570,7 @@ pal.addEventListener('click',e=>{if(e.target===pal)pclose()});
 /* recruiter view */
 const dlg=$('dlg');
 $('rv').innerHTML=['exp','risk','draw','eval','aqua','net','edu','certs'].map(id=>U.find(x=>x.id===id).body.replace(/<div class="(lk|chips)">[\s\S]*?<\/div>/g,'').replace(/class="when"/g,'style="color:#555;font-size:14px;margin-bottom:6px"')).join('')+`<h3>Skills</h3><p>${SK.map(s=>s[1]).join(', ')}.</p>`;
-const rv=()=>{dlg.classList.add('show');$('rvx').focus()};$('recruit').onclick=rv;$('rvx').onclick=()=>dlg.classList.remove('show');dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.classList.remove('show')});
+const rv=()=>{dlg.classList.add('show');$('rvx').focus()};$('rvx').onclick=()=>dlg.classList.remove('show');dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.classList.remove('show')});
 
 /* scroll animations */
 {
